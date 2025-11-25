@@ -4,10 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Te amo mucho mi amor</title>
+  <meta name="description" content="Una página especial para expresar mi amor">
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
+    :root {
+      --primary-color: #BD4E73;
+      --secondary-color: #5E1263;
+      --accent-color: #C88AC3;
+      --light-color: #C8ECFA;
+      --text-color: #D8C491;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
     body {
-      background: linear-gradient(135deg, #222, #567ea6 65%, #C8ECFA 100%);
+      background: linear-gradient(135deg, #222, #567ea6 65%, var(--light-color) 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -15,64 +31,220 @@
       min-height: 100vh;
       margin: 0;
       overflow: hidden;
+      font-family: 'Lora', serif;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
     }
+    
+    .content-wrapper {
+      max-width: 800px;
+      z-index: 10;
+      position: relative;
+    }
+    
     .mensaje-teamo {
       color: #fff;
       font-family: 'Great Vibes', cursive;
-      font-size: 3.1rem;
+      font-size: 4rem;
       text-align: center;
-      margin-bottom: 0.5em;
+      margin-bottom: 1rem;
       letter-spacing: 0.03em;
-      text-shadow: 0 0 24px #C8ECFA, 0 2px 6px #111;
+      text-shadow: 0 0 24px var(--light-color), 0 2px 6px #111;
       animation: brillo 2.3s infinite alternate;
     }
+    
     @keyframes brillo {
-      from { text-shadow: 0 0 10px #C8ECFA, 0 2px 6px #111; }
-      to { text-shadow: 0 0 45px #C8ECFA, 0 2px 16px #C88AC3; }
+      from { 
+        text-shadow: 0 0 10px var(--light-color), 0 2px 6px #111; 
+        transform: scale(1);
+      }
+      to { 
+        text-shadow: 0 0 45px var(--light-color), 0 2px 16px var(--accent-color); 
+        transform: scale(1.02);
+      }
     }
+    
     .gracias-teamo {
-      font-family:'Lora', serif;
-      color: #D8C491;
-      font-size: 1.38rem;
+      font-family: 'Lora', serif;
+      color: var(--text-color);
+      font-size: 1.5rem;
       margin-bottom: 3em;
       text-align: center;
       text-shadow: 0 1px 8px #222;
+      line-height: 1.6;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
     }
-    #confeti-corazones { position:fixed; left:0; top:0; width:100vw; height:100vh; z-index:1200; pointer-events:none;}
+    
+    .corazon-final {
+      margin: 2rem 0;
+      animation: latido-final 1.5s infinite;
+    }
+    
+    @keyframes latido-final {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    
+    .btn-regresar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 2rem;
+      padding: 0.8rem 1.5rem;
+      background: rgba(189, 78, 115, 0.7);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-family: 'Lora', serif;
+      font-size: 1.1rem;
+      transition: all 0.3s;
+      backdrop-filter: blur(5px);
+    }
+    
+    .btn-regresar:hover {
+      background: rgba(189, 78, 115, 1);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(189, 78, 115, 0.4);
+    }
+    
+    #confeti-corazones { 
+      position: fixed; 
+      left: 0; 
+      top: 0; 
+      width: 100vw; 
+      height: 100vh; 
+      z-index: 5; 
+      pointer-events: none;
+    }
+    
     .corazon-confeti {
-      width: 30px; height: 30px;
-      position: absolute;  top:-35px;
+      width: 30px; 
+      height: 30px;
+      position: absolute;  
+      top: -35px;
       opacity: .78;
       animation: corazones-caer 2.9s cubic-bezier(.4,.6,1,.98) forwards;
     }
+    
     @keyframes corazones-caer {
-      100%{ top: 110vh; opacity: 0;}
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.8;
+      }
+      100% { 
+        top: 110vh; 
+        opacity: 0;
+        transform: translateY(0) rotate(360deg);
+      }
+    }
+    
+    .firma {
+      margin-top: 3rem;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      color: var(--light-color);
+      opacity: 0.9;
+    }
+    
+    @media (max-width: 768px) {
+      .mensaje-teamo {
+        font-size: 2.5rem;
+      }
+      
+      .gracias-teamo {
+        font-size: 1.2rem;
+      }
+      
+      body {
+        padding: 1rem;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="mensaje-teamo">¡Te amo mucho mi amor! 💖</div>
-  <div class="gracias-teamo">Gracias por elegir seguir escribiendo esta historia juntos.<br>Siempre te elegiría una y mil veces.</div>
+  <div class="content-wrapper">
+    <div class="mensaje-teamo">¡Te amo mucho mi amor! 💖</div>
+    <div class="gracias-teamo">
+      Gracias por elegir seguir escribiendo esta historia juntos.<br>
+      Siempre te elegiría una y mil veces, en cada vida posible.
+    </div>
+    
+    <div class="corazon-final">
+      <i class="fas fa-heart" style="font-size: 3rem; color: var(--primary-color);"></i>
+    </div>
+    
+    <div class="firma">Para siempre tuyo</div>
+    
+    <a href="index.html" class="btn-regresar">
+      <i class="fas fa-arrow-left"></i>
+      Volver a Nuestra Historia
+    </a>
+  </div>
+  
   <div id="confeti-corazones"></div>
+  
   <script>
     // Confeti de corazones celestes
     function confetiCorazones() {
-      const colors = ["#C8ECFA","#9AD5EA","#A4E4EB","#B8DAF0"];
+      const colors = ["#C8ECFA", "#9AD5EA", "#A4E4EB", "#B8DAF0", "#FA89C7"];
       const wrapper = document.getElementById('confeti-corazones');
-      for(let i=0;i<32;i++){
+      const heartCount = 40;
+      
+      for (let i = 0; i < heartCount; i++) {
         const el = document.createElement('div');
         el.className = "corazon-confeti";
-        el.style.left = Math.random()*100 + 'vw';
-        el.style.animationDelay = (Math.random()*0.7)+"s";
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.animationDelay = (Math.random() * 1.5) + "s";
+        el.style.animationDuration = (2 + Math.random() * 2) + "s";
+        
+        const size = 20 + Math.random() * 20;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        
         el.innerHTML = `
-        <svg width="28" height="25" viewBox="0 0 28 25" fill="none">
-         <path d="M14.022 22.45C13.832 22.55 13.593 22.548 13.404 22.45C7.67701 19.358 2.75001 13.86 2.75001 9.833C2.75001 6.7605 5.25001 4.25 8.32201 4.25C10.024 4.25 11.634 5.1605 12.561 6.6265C13.488 5.1605 15.098 4.25 16.8 4.25C19.872 4.25 22.372 6.7605 22.372 9.833C22.372 13.86 17.445 19.358 14.022 22.45Z" fill="${colors[Math.floor(Math.random()*colors.length)]}" stroke="#fff" stroke-width="1.5"/>
+        <svg width="${size}" height="${size}" viewBox="0 0 28 25" fill="none">
+          <path d="M14.022 22.45C13.832 22.55 13.593 22.548 13.404 22.45C7.67701 19.358 2.75001 13.86 2.75001 9.833C2.75001 6.7605 5.25001 4.25 8.32201 4.25C10.024 4.25 11.634 5.1605 12.561 6.6265C13.488 5.1605 15.098 4.25 16.8 4.25C19.872 4.25 22.372 6.7605 22.372 9.833C22.372 13.86 17.445 19.358 14.022 22.45Z" 
+            fill="${color}" stroke="#fff" stroke-width="1.5"/>
         </svg>`;
+        
         wrapper.appendChild(el);
-        setTimeout(()=>{if(wrapper.contains(el))wrapper.removeChild(el)},2900);
+        setTimeout(() => {
+          if (wrapper.contains(el)) wrapper.removeChild(el);
+        }, 4000);
       }
+      
+      // Repetir la animación cada 3 segundos
+      setTimeout(confetiCorazones, 3000);
     }
-    confetiCorazones();
+    
+    // Efecto de escritura para el mensaje
+    function typeWriter(element, text, speed = 80) {
+      let i = 0;
+      element.innerHTML = '';
+      
+      function type() {
+        if (i < text.length) {
+          element.innerHTML += text.charAt(i);
+          i++;
+          setTimeout(type, speed);
+        }
+      }
+      
+      type();
+    }
+    
+    // Inicializar cuando la página cargue
+    window.addEventListener('load', function() {
+      const mensaje = document.querySelector('.mensaje-teamo');
+      const originalText = mensaje.textContent;
+      typeWriter(mensaje, originalText, 100);
+      
+      // Iniciar confeti después de un breve retraso
+      setTimeout(confetiCorazones, 1000);
+    });
   </script>
 </body>
 </html>

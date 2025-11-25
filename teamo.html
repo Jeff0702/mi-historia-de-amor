@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Te amo mucho mi amor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #222, #567ea6 65%, #C8ECFA 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+    .mensaje-teamo {
+      color: #fff;
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.1rem;
+      text-align: center;
+      margin-bottom: 0.5em;
+      letter-spacing: 0.03em;
+      text-shadow: 0 0 24px #C8ECFA, 0 2px 6px #111;
+      animation: brillo 2.3s infinite alternate;
+    }
+    @keyframes brillo {
+      from { text-shadow: 0 0 10px #C8ECFA, 0 2px 6px #111; }
+      to { text-shadow: 0 0 45px #C8ECFA, 0 2px 16px #C88AC3; }
+    }
+    .gracias-teamo {
+      font-family:'Lora', serif;
+      color: #D8C491;
+      font-size: 1.38rem;
+      margin-bottom: 3em;
+      text-align: center;
+      text-shadow: 0 1px 8px #222;
+    }
+    #confeti-corazones { position:fixed; left:0; top:0; width:100vw; height:100vh; z-index:1200; pointer-events:none;}
+    .corazon-confeti {
+      width: 30px; height: 30px;
+      position: absolute;  top:-35px;
+      opacity: .78;
+      animation: corazones-caer 2.9s cubic-bezier(.4,.6,1,.98) forwards;
+    }
+    @keyframes corazones-caer {
+      100%{ top: 110vh; opacity: 0;}
+    }
+  </style>
+</head>
+<body>
+  <div class="mensaje-teamo">¡Te amo mucho mi amor! 💖</div>
+  <div class="gracias-teamo">Gracias por elegir seguir escribiendo esta historia juntos.<br>Siempre te elegiría una y mil veces.</div>
+  <div id="confeti-corazones"></div>
+  <script>
+    // Confeti de corazones celestes
+    function confetiCorazones() {
+      const colors = ["#C8ECFA","#9AD5EA","#A4E4EB","#B8DAF0"];
+      const wrapper = document.getElementById('confeti-corazones');
+      for(let i=0;i<32;i++){
+        const el = document.createElement('div');
+        el.className = "corazon-confeti";
+        el.style.left = Math.random()*100 + 'vw';
+        el.style.animationDelay = (Math.random()*0.7)+"s";
+        el.innerHTML = `
+        <svg width="28" height="25" viewBox="0 0 28 25" fill="none">
+         <path d="M14.022 22.45C13.832 22.55 13.593 22.548 13.404 22.45C7.67701 19.358 2.75001 13.86 2.75001 9.833C2.75001 6.7605 5.25001 4.25 8.32201 4.25C10.024 4.25 11.634 5.1605 12.561 6.6265C13.488 5.1605 15.098 4.25 16.8 4.25C19.872 4.25 22.372 6.7605 22.372 9.833C22.372 13.86 17.445 19.358 14.022 22.45Z" fill="${colors[Math.floor(Math.random()*colors.length)]}" stroke="#fff" stroke-width="1.5"/>
+        </svg>`;
+        wrapper.appendChild(el);
+        setTimeout(()=>{if(wrapper.contains(el))wrapper.removeChild(el)},2900);
+      }
+    }
+    confetiCorazones();
+  </script>
+</body>
+</html>

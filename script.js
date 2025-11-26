@@ -30,7 +30,7 @@ function actualizarContador() {
   const segundos = Math.floor(diferencia / 1000);
   
   document.querySelector('#contador-tiempo').textContent =
-    `${dias} días, ${horas} horas, ${minutos} minutos y ${segundos} segundos`;
+    `${dias} días, ${horas} horas, ${minutos} minutos y ${segundos} segundos a tu lado`;
 }
 
 actualizarContador();
